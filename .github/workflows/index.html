@@ -1,0 +1,67 @@
+<h1>USUÁRIOS</h1>
+<input type="text" placeholder="digite o email" id="email">
+<input type="text" placeholder="digite a senha" id="senha">
+<button onclick="cadastrar()">Cadastrar</button>
+<button onclick="visualizar()">Visualizar</button>
+<div id="lista"></div>
+<script>
+    let _usuarios = JSON.parse(localStorage.getItem('usuarios')) || []
+    function cadastrar () {
+        let email = document.getElementById('email').value
+        let senha = document.getElementById('senha').value
+        let usuario = {
+            'email': email,
+            senha
+        }
+        let existe = false
+        _usuarios.forEach((usuario) => {
+            if (email === usuario.email) {
+                existe = true
+            }
+        })
+        if (existe) {
+            alert('usuario ja existe')
+        } else {
+            _usuarios.push(usuario)
+            localStorage.setItem('usuarios', JSON.stringify(_usuarios))
+        }       
+    }
+
+    function visualizar() {
+        let lista = document.getElementById('lista')
+        lista.innerHTML = ''
+
+        _usuarios.forEach((usuario, i) => {
+            lista.innerHTML += `email: ${usuario.email} <br>
+                <button onclick="deletar(${i})">
+                    deletar
+                </button>
+                <button onclick="editar(${i})">
+                    editar
+                </button>
+                <br><br>
+            `
+        });
+    }
+
+    function editar(i) {
+        let novoEmail = prompt('digite o novo email', _usuarios[i].email)
+        let novaSenha = prompt('digite a nova senha', _usuarios[i].senha)
+
+        if (novoEmail){
+            _usuarios[i].email = novoEmail
+            _usuarios[i].senha = novaSenha
+
+            visualizar()
+            localStorage.setItem('usuarios', JSON.stringify(_usuarios))
+        }
+    }
+
+    function deletar(i) {
+        alert('deletado com sucesso')
+        _usuarios.splice(i, 1)
+        visualizar()
+        localStorage.setItem('usuarios', JSON.stringify(_usuarios))
+    }
+
+</script>
